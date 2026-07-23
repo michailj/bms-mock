@@ -1,4 +1,4 @@
-# BMS Mock 
+# BMS Mock
 
 A lightweight, modern CLI tool for simulating Battery Management System (BMS) CAN bus traffic. 
 
@@ -9,6 +9,7 @@ This simulator allows developers to test battery diagnostic tools, telemetry gat
 * **Hardware-Agnostic:** Run it natively on Linux via `socketcan`, or on Windows/WSL2 using `virtual` or `udp_multicast` interfaces.
 * **Modern Stack:** Built with Python 3.12+ and managed by `uv` for lightning-fast execution and dependency resolution.
 * **CLI First:** Powered by `typer` for a beautiful, strictly typed, and intuitive command-line interface.
+* **Real-World Data Replay:** Natively parses Farasis HIL (Hardware-in-the-Loop) battery degradation logs to simulate authentic pack behavior.
 
 ## Prerequisites
 
@@ -24,7 +25,7 @@ To run this project, you need to have [uv](https://github.com/astral-sh/uv) inst
     cd bms-mock
 
 2. **Run the simulator:**
-   `uv` will automatically create a virtual environment, install the required dependencies (`python-can`, `typer`, `msgpack`), and execute the script.
+   `uv` will automatically create a virtual environment, install the required dependencies (`python-can`, `typer`, `msgpack`, `pandas`), and execute the script.
 
     uv run main.py start
 
@@ -57,10 +58,22 @@ Runs the bus entirely in memory. Useful for isolated unit tests.
 
     uv run main.py start --interface virtual
 
+### 4. Replay Mode (HIL Dataset)
+Replay real-world battery degradation logs (e.g., Farasis `.pkl` dataset) to broadcast realistic CAN traffic based on laboratory tests.
+
+    uv run main.py start --dataset path/to/farasis_log.pkl
+
+## Testing
+
+The project includes a suite of unit tests. You can run the tests and generate a coverage report using `pytest`:
+
+    uv run pytest --cov=main
+
 ## Roadmap / TODO
-- [ ] **Daly BMS Protocol Implementation:** Generate accurate cell voltage and current frames based on the Daly protocol.
-- [ ] **CSV Log Replay:** Inject real-world battery degradation logs (e.g., from BatteryLife datasets) to simulate degrading cells over time.
-- [ ] **Dynamic Anomaly Injection:** CLI commands to intentionally drop a cell's voltage to test external anomaly detection engines.
+- [x] **Daly BMS Protocol Implementation:** Generate accurate voltage and current frames based on the Daly protocol.
+- [x] **Dataset Log Replay:** Inject real-world battery degradation logs (Farasis HIL datasets) to simulate degrading cells over time.
+- [ ] **Dynamic Anomaly Injection:** Generate virtual 10S cell architectures and intentionally drop specific cell voltages to test external anomaly detection engines.
+- [ ] **Configurable Architectures:** Add CLI flags to dynamically switch between 10S, 13S, and 16S battery pack configurations.
 
 ## License
 
