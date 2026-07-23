@@ -44,7 +44,7 @@ def pack_current_to_bytes(current_a: float) -> list[int]:
     return [byte_high, byte_low]
 
 
-def _run_replay_mode(bus: can.Bus, df: pd.DataFrame):
+def _run_replay_mode(bus: can.BusABC, df: pd.DataFrame):
     """Runs the simulator in replay mode, sending data from a DataFrame."""
     TEST_FRAME_ID = 0x18900140
     
@@ -84,7 +84,7 @@ def _run_replay_mode(bus: can.Bus, df: pd.DataFrame):
         bus.send(msg)
         typer.echo(f"Sent: {msg} | Physical values: {volts:.3f}V, {amps:.2f}A")
 
-def _run_generator_mode(bus: can.Bus, interval: float):
+def _run_generator_mode(bus: can.BusABC, interval: float):
     """Runs the simulator in generator mode, sending artificial frames."""
     TEST_FRAME_ID = 0x18900140
     

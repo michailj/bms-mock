@@ -1,4 +1,3 @@
-import pytest
 from main import pack_voltage_to_bytes, pack_current_to_bytes
 
 # Tests for voltage converter
