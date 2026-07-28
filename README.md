@@ -72,8 +72,21 @@ The project includes a suite of unit tests. You can run the tests and generate a
 ## Roadmap / TODO
 - [x] **Daly BMS Protocol Implementation:** Generate accurate voltage and current frames based on the Daly protocol.
 - [x] **Dataset Log Replay:** Inject real-world battery degradation logs (Farasis HIL datasets) to simulate degrading cells over time.
-- [ ] **Dynamic Anomaly Injection:** Generate virtual 10S cell architectures and intentionally drop specific cell voltages to test external anomaly detection engines.
-- [ ] **Configurable Architectures:** Add CLI flags to dynamically switch between 10S, 13S, and 16S battery pack configurations.
+- [x] **Dynamic Anomaly Injection:** Generate virtual cell architectures and intentionally drop specific cell voltages to test external anomaly detection engines. (Implemented via `--anomaly`)
+- [x] **Configurable Architectures:** Dynamically switch between various battery pack configurations (e.g., 10S, 13S, 16S). (Implemented via `--cells`)
+
+### 5. Configurable Pack Size, Noise, and Anomalies
+You can specify the number of cells (`-cells`), add realistic voltage noise (`--noise`), and inject a voltage drop anomaly into a specific cell (`--anomaly`).
+
+    uv run main.py start --cells 12 --noise --anomaly 5
+
+## Data Simulation Options
+
+The `start` command offers several options to configure the simulated battery pack and inject various behaviors:
+
+*   `--cells <N>`: Specifies the number of cells in series (e.g., `10` for a 10S pack). This directly affects the generated cell voltage frames.
+*   `--noise`: When enabled, adds a small, random `+/- 5mV` noise to the voltage of each virtual cell, simulating real-world measurement fluctuations.
+*   `--anomaly <index>`: Injects a `50mV` voltage drop into the cell at the specified 0-indexed position. Useful for testing anomaly detection algorithms.
 
 ## License
 
